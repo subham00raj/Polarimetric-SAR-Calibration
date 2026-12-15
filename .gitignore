@@ -32,6 +32,11 @@ figures/
 *.jpeg
 *.gif
 *.txt
+# ...but keep images the slide deck needs (Netlify deploys from git)
+!slides/assets/*.png
+!slides/assets/*.jpg
+!slides/assets/*.jpeg
+!slides/assets/*.gif
 
 # ---- Thesis, reports and papers (not code) ----
 thesis/
