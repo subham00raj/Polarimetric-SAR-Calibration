@@ -93,7 +93,7 @@
     c.fillStyle='#FFFFFF';c.fillRect(0,0,w,h);
     const starts=[25,w*.356,w*.69],cw=w*.28,cy=h*.52,q=(t%11)/11;
     ['TRANSMIT','DELAYED RETURNS','MATCHED FILTER'].forEach((s,i)=>{text(c,String(i+1).padStart(2,'0'),starts[i],24,11,grey);text(c,s,starts[i]+27,24,12,ink,'left',600);line(c,starts[i],cy,starts[i]+cw,cy,'#E2E2E2');});
-    function signal(x,width,centre,greyLine=false){let pts=[];for(let i=0;i<=280;i++){let u=i/280,xx=x+width*u,v=(u-centre),env=Math.abs(v)<.42?1:0,ph=TAU*(chirp?2*(v+.5)+9*(v+.5)**2:9*v);pts.push([xx,cy-Math.sin(ph-t*1.8)*env*32]);}path(c,pts,greyLine?'#AAAAAA':ink,greyLine?1.3:1.9);}
+    function signal(x,width,centre,greyLine=false){let pts=[];for(let i=0;i<=600;i++){let u=i/600,xx=x+width*u,v=(u-centre),env=Math.abs(v)<.42?1:0,ph=TAU*(chirp?2*(v+.5)+9*(v+.5)**2:9*v);pts.push([xx,cy-Math.sin(ph-t*1.8)*env*32]);}path(c,pts,greyLine?'#AAAAAA':ink,greyLine?1.3:1.9);}
     signal(starts[0],cw,.5);signal(starts[1],cw,.39);signal(starts[1],cw,.60,true);
     let out=starts[2],a=out+cw*.39,b=out+cw*.60,sigma=cw*(chirp?.027:.14),pts=[];
     for(let i=0;i<=330;i++){let x=out+cw*i/330,v=Math.exp(-.5*((x-a)/sigma)**2)+Math.exp(-.5*((x-b)/sigma)**2);pts.push([x,cy-48*v]);}
@@ -337,7 +337,7 @@
     text(c,'F(Ω)',185,109,16,grey);text(c,'F(Ω)',375,109,16,grey);text(c,'inverse on both sides',565,101,11,grey);
     text(c,'Illustrative Ω sweep: 0° → 20°; clockwise follows the matrix convention.',380,278,12,grey,'center');c.restore();
   }
-  const renderers={faraday,geometry,range,azimuth,rect:(...args)=>compression(...args,false),chirp:(...args)=>compression(...args,true),aperture,multilook,ellipse,propagation,channels,calibrationChain};
+  const renderers={faraday,geometry,range,azimuth,rect:(c,w,h,t)=>compression(c,w,h,t,false),chirp:(c,w,h,t)=>compression(c,w,h,t,true),aperture,multilook,ellipse,propagation,channels,calibrationChain};
   const scenes=[];
   document.querySelectorAll('[data-sar-animation]').forEach(host=>{
     const draw=renderers[host.dataset.sarAnimation];if(!draw)return;host.classList.add('sar-animation');
