@@ -1,6 +1,6 @@
 # Thesis slides
 
-Open `index.html` to present the deck. It loads `slide-01.html` through `slide-26.html` directly, so edits to a slide appear when you refresh the browser. There is no rebuild step for content, style, or animation changes. This also works when opening files directly without a web server.
+Open `index.html` to present the deck. It loads `slide-01.html` through `slide-27.html` directly, so edits to a slide appear when you refresh the browser. There is no rebuild step for content, style, or animation changes. This also works when opening files directly without a web server.
 
 - Individual `slide-NN.html` files contain each slide's markup and can also open independently.
 - `assets/deck.css` contains shared styling.

@@ -89,18 +89,22 @@ window.THESIS_SLIDES = [
   },
   {
     "file": "slide-23.html",
-    "name": "Decomposition statistics"
+    "name": "Ionospheric correction: Faraday results"
   },
   {
     "file": "slide-24.html",
-    "name": "Limitations and future scope"
+    "name": "Decomposition statistics"
   },
   {
     "file": "slide-25.html",
-    "name": "References"
+    "name": "Limitations and future scope"
   },
   {
     "file": "slide-26.html",
+    "name": "References"
+  },
+  {
+    "file": "slide-27.html",
     "name": "Thank you"
   }
 ];
