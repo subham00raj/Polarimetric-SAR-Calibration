@@ -1,47 +1,227 @@
 <!doctype html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>23 · Ionospheric correction results · PolSAR Defence</title>
-<link rel="stylesheet" href="assets/fonts.css">
-<link rel="stylesheet" href="assets/deck.css">
-<style>
-.fr-results-lead{font-size:18px;line-height:1.5;color:var(--mute);margin-top:12px}.fr-results-plots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:21px}.fr-results-plots figure{margin:0}.fr-results-plots h3{font:500 25px var(--serif);margin-bottom:7px}.fr-results-plots svg{width:100%;height:270px;display:block}.fr-results-plots figcaption{font-size:12px;text-align:center;color:var(--mute);margin-top:6px}.fr-results-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:23px;padding-top:17px;border-top:1px solid var(--line)}.fr-results-stats h4{font-size:11px}.fr-results-stats p{display:flex;align-items:center;gap:12px;font-size:24px;margin-top:12px;white-space:nowrap}.fr-results-stats p span{color:var(--mute)}.fr-results-stats i{font-style:normal;color:#999}.fr-results-stats b{font-weight:600}.fr-results-tests{display:flex;gap:25px;margin-top:24px;padding:15px 20px;background:var(--surf);border-radius:12px;font-size:14px;line-height:1.5}.fr-results-tests b{min-width:190px}.fr-results-tests span{color:var(--mute)}.fr-results-reading{font-size:14px;line-height:1.5;color:var(--mute);margin-top:16px}.fr-results-source{font-size:11px;line-height:1.5;color:var(--mute);margin-top:10px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>23 · Ionospheric correction results · PolSAR Defence</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/deck.css">
+  <style>
+    .fr-results-lead {
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--mute);
+      margin-top: 12px
+    }
+
+    .fr-results-plots {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 21px
+    }
+
+    .fr-results-plots figure {
+      margin: 0
+    }
+
+    .fr-results-plots h3 {
+      font: 500 25px var(--serif);
+      margin-bottom: 7px
+    }
+
+    .fr-results-plots svg {
+      width: 100%;
+      height: 270px;
+      display: block
+    }
+
+    .fr-results-plots figcaption {
+      font-size: 12px;
+      text-align: center;
+      color: var(--mute);
+      margin-top: 6px
+    }
+
+    .fr-results-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 23px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line)
+    }
+
+    .fr-results-stats h4 {
+      font-size: 11px
+    }
+
+    .fr-results-stats p {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      margin-top: 12px;
+      white-space: nowrap
+    }
+
+    .fr-results-stats p span {
+      color: var(--mute)
+    }
+
+    .fr-results-stats i {
+      font-style: normal;
+      color: #999
+    }
+
+    .fr-results-stats b {
+      font-weight: 600
+    }
+
+    .fr-results-tests {
+      display: flex;
+      gap: 25px;
+      margin-top: 24px;
+      padding: 15px 20px;
+      background: var(--surf);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    .fr-results-tests b {
+      min-width: 190px
+    }
+
+    .fr-results-tests span {
+      color: var(--mute)
+    }
+
+    .fr-results-reading {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--mute);
+      margin-top: 16px
+    }
+
+    .fr-results-source {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--mute);
+      margin-top: 10px
+    }
+  </style>
 </head>
+
 <body data-slide-index="22">
-<div id="stage">
+  <div id="stage">
 
-<header id="topbar">
-  <div class="brand"><b><i></i></b>PolSAR Cal</div>
-  <nav class="tabs" id="tabs"></nav>
-  <div class="spacer"></div>
-  <div class="who">Subham Raj · IIT Kanpur</div>
-  <div class="count" id="count">23 / 27</div>
-</header>
+    <header id="topbar">
+      <div class="brand"><b><i></i></b>PolSAR Cal</div>
+      <nav class="tabs" id="tabs"></nav>
+      <div class="spacer"></div>
+      <div class="who">Subham Raj · IIT Kanpur</div>
+      <div class="count" id="count">23 / 27</div>
+    </header>
 
-<div id="hint"><kbd>→</kbd> next &nbsp; <kbd>←</kbd> back &nbsp; <kbd>M</kbd> menu &nbsp; <kbd>F</kbd> fullscreen</div>
-<div id="curtain"><div class="cn"></div><div class="ct"></div><div class="cs"></div><div class="cbar"></div></div>
-
-
-<section class="slide fr-results-slide" data-sec="6" data-name="Ionospheric correction: Faraday results" data-tr="push">
-  <div class="eyebrow" data-a="up">06 · Results · Faraday-rotation correction</div>
-  <h2 class="title">Faraday correction removes the estimated scene offset</h2>
-  <p class="fr-results-lead" data-a="up">Saved code run: apply Ω̂ = 1.1707° to all four complex channels, then re-estimate Ω using the same estimator.</p>
-  <div class="fr-results-plots" data-a="up" data-step="1"><figure><h3>Before correction</h3><svg viewBox="0 86 1100 874" role="img" aria-label="Before correction: Faraday results from the saved code output"><defs><clipPath id="fr-panel-0"><rect x="0" y="86" width="1100" height="874"/></clipPath></defs><image clip-path="url(#fr-panel-0)" href="assets/faraday_results.png" width="4400" height="960"/></svg><figcaption>Local Ω estimates · 10 × 10 boxcar</figcaption></figure><figure><h3>After correction</h3><svg viewBox="1100 86 1100 874" role="img" aria-label="After correction: Faraday results from the saved code output"><defs><clipPath id="fr-panel-1100"><rect x="1100" y="86" width="1100" height="874"/></clipPath></defs><image clip-path="url(#fr-panel-1100)" href="assets/faraday_results.png" width="4400" height="960"/></svg><figcaption>Same color scale: −5° to +5°</figcaption></figure><figure><h3>Range profile</h3><svg viewBox="2200 86 1100 874" role="img" aria-label="Range profile: Faraday results from the saved code output"><defs><clipPath id="fr-panel-2200"><rect x="2200" y="86" width="1100" height="874"/></clipPath></defs><image clip-path="url(#fr-panel-2200)" href="assets/faraday_results.png" width="4400" height="960"/></svg><figcaption>One scene-wide angle is removed</figcaption></figure></div>
-  <div class="fr-results-stats" data-a="up" data-step="2"><div><h4>Scene Ω</h4><p><span>1.1707°</span><i>→</i><b>≈ 0°</b></p></div><div><h4>Map median Ω</h4><p><span>1.2118°</span><i>→</i><b>0.0412°</b></p></div><div><h4>Map standard deviation</h4><p><span>0.6465°</span><i>→</i><b>0.6465°</b></p></div><div><h4>HV/VH mismatch</h4><p><span>+0.57 dB</span><i>→</i><b>-1.34 dB</b></p></div></div>
-  <div class="fr-results-tests" data-a="up" data-step="3"><b>Injection / recovery check</b><span>Injected: 1°, 2°, 5°, 10°, 20° → recovered: 1°, 2°, 5°, 10°, 20° (reported precision).<br>Checks angle convention and correction consistency; it is not independent physical validation.</span></div>
-  <p class="fr-results-reading" data-a="up" data-step="3"><b>Interpretation:</b> a global offset is removed; spatial variability remains (σ = 0.6465°). A near-zero residual from the same estimator is not independent validation. This below-ionosphere UAVSAR run uses uncalibrated input without low-intensity masking; hardware errors may mimic rotation.</p>
-  <p class="fr-results-source" data-a="up" data-step="3">Source: polcal/faraday/output/faraday_results.json and faraday_rotation.png. Mismatch = 10 log₁₀[⟨|HV − VH|²⟩ / ⟨(|HV|² + |VH|²)/2⟩]; lower is better.</p>
-</section>
+    <div id="hint"><kbd>→</kbd> next &nbsp; <kbd>←</kbd> back &nbsp; <kbd>M</kbd> menu &nbsp; <kbd>F</kbd> fullscreen
+    </div>
+    <div id="curtain">
+      <div class="cn"></div>
+      <div class="ct"></div>
+      <div class="cs"></div>
+      <div class="cbar"></div>
+    </div>
 
 
-<div id="sheet"><div class="panel"><div class="grab"></div><div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px"><h3 style="font-size:28px;font-family:var(--serif);font-weight:500">Jump to slide</h3><span class="chip sm">Esc to close</span></div><div class="items" id="items"></div></div></div>
-</div>
+    <section class="slide fr-results-slide" data-sec="6" data-name="Ionospheric correction: Faraday results"
+      data-tr="push">
+      <div class="eyebrow" data-a="up">06 · Results · Faraday-rotation correction</div>
+      <h2 class="title">Faraday correction removes the estimated scene offset</h2>
+      <div class="fr-results-plots" data-a="up" data-step="1">
+        <figure>
+          <h3>Before correction</h3><svg viewBox="0 86 1100 874" role="img"
+            aria-label="Before correction: Faraday results from the saved code output">
+            <defs>
+              <clipPath id="fr-panel-0">
+                <rect x="0" y="86" width="1100" height="874" />
+              </clipPath>
+            </defs>
+            <image clip-path="url(#fr-panel-0)" href="assets/faraday_results.png" width="4400" height="960" />
+          </svg>
+          <figcaption>Local Ω estimates · 10 × 10 boxcar</figcaption>
+        </figure>
+        <figure>
+          <h3>After correction</h3><svg viewBox="1100 86 1100 874" role="img"
+            aria-label="After correction: Faraday results from the saved code output">
+            <defs>
+              <clipPath id="fr-panel-1100">
+                <rect x="1100" y="86" width="1100" height="874" />
+              </clipPath>
+            </defs>
+            <image clip-path="url(#fr-panel-1100)" href="assets/faraday_results.png" width="4400" height="960" />
+          </svg>
+          <figcaption>Same color scale: −5° to +5°</figcaption>
+        </figure>
+        <figure>
+          <h3>Range profile</h3><svg viewBox="2200 86 1100 874" role="img"
+            aria-label="Range profile: Faraday results from the saved code output">
+            <defs>
+              <clipPath id="fr-panel-2200">
+                <rect x="2200" y="86" width="1100" height="874" />
+              </clipPath>
+            </defs>
+            <image clip-path="url(#fr-panel-2200)" href="assets/faraday_results.png" width="4400" height="960" />
+          </svg>
+          <figcaption>One scene-wide angle is removed</figcaption>
+        </figure>
+      </div>
+      <div class="fr-results-stats" data-a="up" data-step="2">
+        <div>
+          <h4>Scene Ω</h4>
+          <p><span>1.1707°</span><i>→</i><b>≈ 0°</b></p>
+        </div>
+        <div>
+          <h4>Map median Ω</h4>
+          <p><span>1.2118°</span><i>→</i><b>0.0412°</b></p>
+        </div>
+        <div>
+          <h4>Map standard deviation</h4>
+          <p><span>0.6465°</span><i>→</i><b>0.6465°</b></p>
+        </div>
+        <div>
+          <h4>HV/VH mismatch</h4>
+          <p><span>+0.57 dB</span><i>→</i><b>-1.34 dB</b></p>
+        </div>
+      </div>
+      <div class="fr-results-tests" data-a="up" data-step="3"><b>Injection / recovery check</b><span>Injected: 1°, 2°,
+          5°, 10°, 20° → recovered: 1°, 2°, 5°, 10°, 20° (reported precision).<br>Checks angle convention and correction
+          consistency; it is not independent physical validation.</span></div>
+      <p class="fr-results-reading" data-a="up" data-step="3"><b>Interpretation:</b> a global offset is removed; spatial
+        variability remains (σ = 0.6465°). A near-zero residual from the same estimator is not independent validation.
+        This below-ionosphere UAVSAR run uses uncalibrated input without low-intensity masking; hardware errors may
+        mimic rotation.</p>
+      <p class="fr-results-source" data-a="up" data-step="3">Source: polcal/faraday/output/faraday_results.json and
+        faraday_rotation.png. Mismatch = 10 log₁₀[⟨|HV − VH|²⟩ / ⟨(|HV|² + |VH|²)/2⟩]; lower is better.</p>
+    </section>
 
-<script src="assets/slide-manifest.js?v=bc817026cd3d"></script>
-<script src="assets/deck.js?v=fullscreen-fit-2"></script>
-<script src="assets/fundamentals.js"></script>
+
+    <div id="sheet">
+      <div class="panel">
+        <div class="grab"></div>
+        <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h3 style="font-size:28px;font-family:var(--serif);font-weight:500">Jump to slide</h3><span
+            class="chip sm">Esc to close</span>
+        </div>
+        <div class="items" id="items"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/slide-manifest.js?v=bc817026cd3d"></script>
+  <script src="assets/deck.js?v=fullscreen-fit-2"></script>
+  <script src="assets/fundamentals.js"></script>
 </body>
+
 </html>

@@ -62,7 +62,10 @@
       let v=Math.exp(-.5*((x-A)/sigma)**2)+Math.exp(-.5*((x-B)/sigma)**2);dot(c,x,y-v*amp,3.5);
       text(c,short?'2 separate returns':'1 merged return',461,y-32,17,ink,'left',600);
       text(c,short?'A and B are distinguishable':'A and B blend together',461,y-10,12,grey);
-      bracket(c,short?A-14:A-44,y+15,short?A+14:A+44,y+15,short?'Short echo':'Long echo');
+      // The long-pulse response spans both target delays. Mark the full
+      // effective envelope rather than only the nearer target A.
+      const left=short?A-14:A-60, right=short?A+14:B+60;
+      bracket(c,left,y+15,right,y+15,short?'Short echo':'Long echo spans A + B');
     }
     echoes(169,false);echoes(279,true);
     c.restore();
