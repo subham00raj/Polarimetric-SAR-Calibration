@@ -337,7 +337,7 @@
       text(c,labels[i],x,211,13,'#111','center',600);
       text(c,Math.round(a*180/Math.PI)+'°',x,236,18,'#111','center',500);
     });
-    text(c,'F(Ω)',185,109,16,grey);text(c,'F(Ω)',375,109,16,grey);text(c,'inverse on both sides',565,101,11,grey);
+    text(c,'F',185,109,16,grey);text(c,'Ω',196,114,11,grey);text(c,'F',375,109,16,grey);text(c,'Ω',386,114,11,grey);text(c,'inverse on both sides',565,101,11,grey);
     text(c,'Illustrative Ω sweep: 0° → 20°; clockwise follows the matrix convention.',380,278,12,grey,'center');c.restore();
   }
   const renderers={faraday,geometry,range,azimuth,rect:(c,w,h,t)=>compression(c,w,h,t,false),chirp:(c,w,h,t)=>compression(c,w,h,t,true),aperture,multilook,ellipse,propagation,channels,calibrationChain};

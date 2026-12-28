@@ -31,16 +31,16 @@
     <div data-a="up" data-step="1">
       <div class="frame fr-animation" data-sar-animation="faraday" data-label="Animated ideal trihedral example: H polarization rotates by 20 degrees outbound and another 20 degrees on return; inverse rotation on both sides restores the target response."></div>
       <p class="fr-caption">Ideal trihedral S = I: two passes add to 2Ω. For other targets, use the full matrix model.</p>
-      <p class="fr-physics">Ω = half the circular phase difference; magnitude scales with <span class="m">f<sup>−2</sup> ∫n<sub>e</sub>B<sub>∥</sub> ds</span>: electron density, field and path length.</p>
+      <p class="fr-physics">Ω = half the circular phase difference; magnitude scales with <span class="m">λ<sup>2</sup> ∫n<sub>e</sub>B<sub>∥</sub> ds</span>: wavelength, electron density, field and path length.</p>
     </div>
     <div class="fr-model" data-a="up" data-step="2"><h3>Why two rotations?</h3><p>The wave crosses the ionosphere outward and back. Faraday rotation is non-reciprocal: the return pass does not undo the outward pass.</p>
-      <div class="fr-equation m">M = F(Ω) S F(Ω)</div>
-      <div class="fr-matrix"><span class="m">F(Ω) =</span><div class="mat"><span>cos Ω</span><span>sin Ω</span><span>−sin Ω</span><span>cos Ω</span></div></div>
-      <p>Even when the target has S<sub>HV</sub> = S<sub>VH</sub>, the observed M<sub>HV</sub> and M<sub>VH</sub> can differ.</p>
-      <div class="fr-equation m">Ŝ = F(−Ω̂) M F(−Ω̂)</div><p>Remove one rotation on each side. The return factor is not transposed.</p>
+      <div class="fr-equation m">O = F<sub>Ω</sub> S F<sub>Ω</sub></div>
+      <div class="fr-matrix"><span class="m">F<sub>Ω</sub> =</span><div class="mat"><span>cos Ω</span><span>sin Ω</span><span>−sin Ω</span><span>cos Ω</span></div></div>
+      <p>Even when the target has S<sub>HV</sub> = S<sub>VH</sub>, the observed O<sub>HV</sub> and O<sub>VH</sub> can differ.</p>
+      <div class="fr-equation m">Ŝ = F<sub>−<span style="position:relative;display:inline-block">Ω<span style="position:absolute;left:0;right:0;top:-.38em;text-align:center;font-style:normal">ˆ</span></span></sub> O F<sub>−<span style="position:relative;display:inline-block">Ω<span style="position:absolute;left:0;right:0;top:-.38em;text-align:center;font-style:normal">ˆ</span></span></sub></div><p>Remove one rotation on each side. The return factor is not transposed.</p>
     </div>
   </div>
-  <div class="fr-estimate" data-a="up" data-step="3"><div><h4>How your code estimates Ω</h4><p>Transform to a circular basis: rotation becomes phase.</p><div class="fr-small-eq m">Z<sub>12</sub> = (M<sub>HV</sub> − M<sub>VH</sub>) + i(M<sub>HH</sub> + M<sub>VV</sub>)<br>Z<sub>21</sub> = (M<sub>VH</sub> − M<sub>HV</sub>) + i(M<sub>HH</sub> + M<sub>VV</sub>)</div></div><div><div class="fr-equation m">arg ⟨Z<sub>12</sub>Z<sub>21</sub>*⟩ = −4Ω<br>⇒ Ω̂ = −¼ arg ⟨Z<sub>12</sub>Z<sub>21</sub>*⟩</div><p>The opposite ±2Ω phases give a 4Ω difference. Average the complex product first; code default: 10 × 10 boxcar. Principal-angle ambiguity: |Ω| &lt; 45°.</p></div></div>
+  <div class="fr-estimate" data-a="up" data-step="3"><div><h4>Estimation of Ω</h4><p>Transform to a circular basis: rotation becomes phase.</p><div class="fr-small-eq m">Z<sub>12</sub> = (O<sub>HV</sub> − O<sub>VH</sub>) + i(O<sub>HH</sub> + O<sub>VV</sub>)<br>Z<sub>21</sub> = (O<sub>VH</sub> − O<sub>HV</sub>) + i(O<sub>HH</sub> + O<sub>VV</sub>)</div></div><div><div class="fr-equation m">arg ⟨Z<sub>12</sub>Z<sub>21</sub>*⟩ = −4Ω<br>⇒ <span style="position:relative;display:inline-block">Ω<span style="position:absolute;left:0;right:0;top:-.38em;text-align:center;font-style:normal">ˆ</span></span> = −¼ arg ⟨Z<sub>12</sub>Z<sub>21</sub>*⟩</div><p>The opposite ±2Ω phases give a 4Ω difference. Average the complex product first; code default: 10 × 10 boxcar. Principal-angle ambiguity: |Ω| &lt; 45°.</p></div></div>
 </section>
 
 
